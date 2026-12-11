@@ -10,7 +10,9 @@ Geometrie, Texturen, Musik und Soundeffekte entstehen komplett prozedural.
 | `railbreaker-standalone.html` | Doppelklick. Eine einzige Datei, der gesamte Spielcode ist eingebettet (Three.js kommt vom CDN, also Internet nötig). |
 | `index.html` + `js/` | Braucht einen lokalen Webserver, weil Browser ES-Module nicht über `file://` laden: `python3 -m http.server 8080` im Projektordner, dann `http://localhost:8080`. |
 
-Die Standalone-Datei ist ein Bündel der Dateien in `js/` (erzeugt mit `esbuild --bundle --format=esm --external:three --external:three/addons/*`). Zum Entwickeln die Mehrdatei-Version nehmen.
+Die Standalone-Datei ist ein Bündel der Dateien in `js/` (erzeugt mit `esbuild --bundle --format=esm --external:three --external:three/addons/*`), dazu kommt `pm-kit.js` inline. Neu bauen: `node tools/build-standalone.mjs`. Zum Entwickeln die Mehrdatei-Version nehmen.
+
+`pm-kit.js` und `js/pmbar.js` liefern die gemeinsame peppigminze-Leiste (Rück-Link zum Hub, Ton, Anleitung, Settings), die alle Spiele auf peppigminze.com teilen.
 
 ## Steuerung
 

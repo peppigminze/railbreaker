@@ -13,6 +13,7 @@ import { VFX } from './vfx.js';
 import { AudioEngine } from './audio.js';
 import { ScoreSystem } from './score.js';
 import { UI } from './ui.js';
+import { mountBar } from './pmbar.js';
 
 const GS = { MENU: 0, PLAYING: 1, PAUSED: 2, GAMEOVER: 3 };
 const FIXED = 1 / CONFIG.physicsHz;
@@ -340,6 +341,7 @@ function boot() {
     const game = new Game();
     window.__game = game;
     game.init();
+    mountBar(game); // gemeinsame peppigminze-Leiste (Hub-Link, Ton, Anleitung, Settings)
   } catch (err) {
     console.error(err);
     const d = document.createElement('div'); d.id = 'fatal';
