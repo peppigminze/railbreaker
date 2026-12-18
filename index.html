@@ -310,7 +310,8 @@ em.g1 { color: #7df !important; } em.g2 { color: var(--yl) !important; } em.g3 {
     <div id="scoreRecords" class="tiles"></div>
     <div class="ovSec">Top 10</div>
     <div id="scoreBoard" class="board"></div>
-    <button id="btnScoresBack" class="btn-big" style="margin-top:18px">Zurück</button>
+    <button id="btnOnline" class="btn-big btn-primary hidden" style="margin-top:18px">Online-Bestenliste</button>
+    <button id="btnScoresBack" class="btn-big" style="margin-top:10px">Zurück</button>
   </section>
 
   <section id="menu-pause" class="menu box hidden">
@@ -361,11 +362,13 @@ em.g1 { color: #7df !important; } em.g2 { color: var(--yl) !important; } em.g3 {
     <div id="ovBoard" class="board compact"></div>
     </div></div>
     <div class="note" id="ovSeed"></div>
-    <div class="rowbtns" style="margin-top:10px"><button id="btnRetry" class="btn-primary">Retry</button><button id="btnOverMenu">Menu</button></div>
+    <div class="rowbtns" style="margin-top:10px"><button id="btnRetry" class="btn-primary">Retry</button><button id="btnOverOnline" class="hidden">Online-Bestenliste</button><button id="btnOverMenu">Menu</button></div>
   </section>
 </div>
 
 <script src="pm-kit.js"></script>
+<script src="pm-cloud.js"></script>
+<script src="pm-board.js"></script>
 <script type="module" src="js/game.js"></script>
 <script>
 // Fallback-Hinweis, falls Module nicht laden (z. B. Datei per file:// geöffnet)

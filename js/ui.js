@@ -54,6 +54,17 @@ export class UI {
     click('btnPauseMenu', () => g.toMenu());
     click('btnRetry', () => g.startRun(g.seedStr));
     click('btnOverMenu', () => g.toMenu());
+    // Online-Bestenliste (pm-cloud.js + pm-board.js). Fehlt in der Standalone-Datei → Knöpfe bleiben versteckt.
+    this.board = window.PMBoard ? window.PMBoard.create({
+      app: 'railbreaker', lang: 'de', title: 'Online-Bestenliste', color: '#19e6ff',
+      fields: [{ key: 'score', label: 'Punkte' }, { key: 'wave', label: 'Beste Welle' }],
+      scores: () => ({ score: g.score.high.score, wave: g.score.high.wave }),
+    }) : null;
+    if (this.board) {
+      for (const id of ['btnOnline', 'btnOverOnline']) $(id).classList.remove('hidden');
+      click('btnOnline', () => this.board.open());
+      click('btnOverOnline', () => this.board.open());
+    }
     click('btnResetBinds', () => { g.settings.binds = JSON.parse(JSON.stringify(DEFAULT_SETTINGS.binds)); g.saveSettings(); g.input.setBinds(g.settings.binds); this.buildControls(); });
     $('seedInput').value = Store.get('lastSeed', '') || randomSeedString();
     $('seedInput').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') $('btnPlay').click(); });

@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAILBREAKER</title>
+<meta name="description" content="3D-Movement-Shooter im Browser. Grafik, Musik und Soundeffekte entstehen komplett prozedural.">
+<meta name="theme-color" content="#0b0418">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="peppigminze">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="RAILBREAKER">
+<meta property="og:description" content="3D-Movement-Shooter im Browser. Grafik, Musik und Soundeffekte entstehen komplett prozedural.">
+<meta property="og:url" content="https://railbreaker.peppigminze.com/">
+<meta property="og:image" content="https://railbreaker.peppigminze.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RAILBREAKER">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -295,7 +310,8 @@ em.g1 { color: #7df !important; } em.g2 { color: var(--yl) !important; } em.g3 {
     <div id="scoreRecords" class="tiles"></div>
     <div class="ovSec">Top 10</div>
     <div id="scoreBoard" class="board"></div>
-    <button id="btnScoresBack" class="btn-big" style="margin-top:18px">Zurück</button>
+    <button id="btnOnline" class="btn-big btn-primary hidden" style="margin-top:18px">Online-Bestenliste</button>
+    <button id="btnScoresBack" class="btn-big" style="margin-top:10px">Zurück</button>
   </section>
 
   <section id="menu-pause" class="menu box hidden">
@@ -346,7 +362,7 @@ em.g1 { color: #7df !important; } em.g2 { color: var(--yl) !important; } em.g3 {
     <div id="ovBoard" class="board compact"></div>
     </div></div>
     <div class="note" id="ovSeed"></div>
-    <div class="rowbtns" style="margin-top:10px"><button id="btnRetry" class="btn-primary">Retry</button><button id="btnOverMenu">Menu</button></div>
+    <div class="rowbtns" style="margin-top:10px"><button id="btnRetry" class="btn-primary">Retry</button><button id="btnOverOnline" class="hidden">Online-Bestenliste</button><button id="btnOverMenu">Menu</button></div>
   </section>
 </div>
 
@@ -7428,6 +7444,19 @@ var UI = class {
     click("btnPauseMenu", () => g.toMenu());
     click("btnRetry", () => g.startRun(g.seedStr));
     click("btnOverMenu", () => g.toMenu());
+    this.board = window.PMBoard ? window.PMBoard.create({
+      app: "railbreaker",
+      lang: "de",
+      title: "Online-Bestenliste",
+      color: "#19e6ff",
+      fields: [{ key: "score", label: "Punkte" }, { key: "wave", label: "Beste Welle" }],
+      scores: () => ({ score: g.score.high.score, wave: g.score.high.wave })
+    }) : null;
+    if (this.board) {
+      for (const id of ["btnOnline", "btnOverOnline"]) $(id).classList.remove("hidden");
+      click("btnOnline", () => this.board.open());
+      click("btnOverOnline", () => this.board.open());
+    }
     click("btnResetBinds", () => {
       g.settings.binds = JSON.parse(JSON.stringify(DEFAULT_SETTINGS.binds));
       g.saveSettings();
@@ -8479,6 +8508,7 @@ var Game = class {
     const s = this.score;
     const hadGhostScore = s.ghost ? s.ghost.score : -1;
     const res = s.finalize(this.enemies.wave);
+    if (this.ui.board) this.ui.board.submit();
     this.input.exitLock();
     this.ui.showHud(false);
     this.ui.gameOver(Object.assign(res, {
@@ -8640,5 +8670,6 @@ window.addEventListener('load', function () {
   }, 6000);
 });
 </script>
+<script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });</script>
 </body>
 </html>

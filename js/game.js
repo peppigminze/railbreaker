@@ -241,6 +241,7 @@ class Game {
     const s = this.score;
     const hadGhostScore = s.ghost ? s.ghost.score : -1;
     const res = s.finalize(this.enemies.wave);
+    if (this.ui.board) this.ui.board.submit();   // Online-Bestenliste: nur wenn angemeldet
     this.input.exitLock();
     this.ui.showHud(false);
     this.ui.gameOver(Object.assign(res, {

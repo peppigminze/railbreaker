@@ -1,5 +1,5 @@
 // RAILBREAKER Service Worker – App-Shell offline. Same-Origin: Netzwerk zuerst, Cache als Rückfall.
-const CACHE = 'railbreaker-v1';
+const CACHE = 'railbreaker-v2';
 const ASSETS = [
   "./",
   "./icons/icon-192.png",
@@ -23,6 +23,8 @@ const ASSETS = [
   "./js/weapons.js",
   "./js/world.js",
   "./manifest.webmanifest",
+  "./pm-board.js",
+  "./pm-cloud.js",
   "./pm-kit.js",
   "./vendor/three/addons/postprocessing/EffectComposer.js",
   "./vendor/three/addons/postprocessing/MaskPass.js",
