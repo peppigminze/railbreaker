@@ -4,10 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAILBREAKER</title>
+<meta name="description" content="3D-Movement-Shooter im Browser. Grafik, Musik und Soundeffekte entstehen komplett prozedural.">
+<meta name="theme-color" content="#0b0418">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="peppigminze">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="RAILBREAKER">
+<meta property="og:description" content="3D-Movement-Shooter im Browser. Grafik, Musik und Soundeffekte entstehen komplett prozedural.">
+<meta property="og:url" content="https://railbreaker.peppigminze.com/">
+<meta property="og:image" content="https://railbreaker.peppigminze.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RAILBREAKER">
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
 } }
 </script>
 <style>
@@ -365,5 +380,6 @@ window.addEventListener('load', function () {
   }, 6000);
 });
 </script>
+<script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });</script>
 </body>
 </html>
